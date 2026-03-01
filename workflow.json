@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Game Fusion Request",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Game Fusion Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69a3f6363a50b2789216cb0b"
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "Game Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a3f61ae4cdfccfcebc4ff5"
+    },
+    {
+      "id": "analyst_agent",
+      "type": "Agent",
+      "label": "Fusion Analyst Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a3f61af782618f5c9eefb6"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Fusion Report Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "research_agent" },
+    { "source": "manager_agent", "target": "analyst_agent" },
+    { "source": "manager_agent", "target": "output_node" }
+  ],
+  "agents": {
+    "game_fusion_manager": {
+      "agent_id": "69a3f6363a50b2789216cb0b",
+      "name": "Game Fusion Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a3f61ae4cdfccfcebc4ff5",
+        "69a3f61af782618f5c9eefb6"
+      ]
+    },
+    "game_research_agent": {
+      "agent_id": "69a3f61ae4cdfccfcebc4ff5",
+      "name": "Game Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    "fusion_analyst_agent": {
+      "agent_id": "69a3f61af782618f5c9eefb6",
+      "name": "Fusion Analyst Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95
+    }
+  }
+}

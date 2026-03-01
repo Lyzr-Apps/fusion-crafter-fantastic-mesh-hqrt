@@ -1,0 +1,48 @@
+{
+  "agent_id": "69a3f61ae4cdfccfcebc4ff5",
+  "agent_name": "Game Research Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "research_summary": {
+            "type": "string",
+            "description": "Overall research summary"
+          },
+          "games_analyzed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "game_name": { "type": "string" },
+                "core_mechanics": { "type": "string" },
+                "engagement_hooks": { "type": "string" },
+                "monetization_model": { "type": "string" },
+                "popularity_data": { "type": "string" }
+              },
+              "required": ["game_name", "core_mechanics", "engagement_hooks", "monetization_model", "popularity_data"],
+              "additionalProperties": false
+            }
+          },
+          "existing_fusions": {
+            "type": "string",
+            "description": "Known hybrid/fusion games in the market"
+          },
+          "market_insights": {
+            "type": "string",
+            "description": "Market trends and opportunities"
+          }
+        },
+        "required": ["research_summary", "games_analyzed", "existing_fusions", "market_insights"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

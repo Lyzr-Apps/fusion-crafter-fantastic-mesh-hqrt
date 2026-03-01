@@ -1,0 +1,89 @@
+{
+  "agent_id": "69a3f6363a50b2789216cb0b",
+  "agent_name": "Game Fusion Manager",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "fusion_name": {
+            "type": "string",
+            "description": "Creative name for the fusion game"
+          },
+          "elevator_pitch": {
+            "type": "string",
+            "description": "One-line pitch for the fusion concept"
+          },
+          "fusion_concept_overview": {
+            "type": "string",
+            "description": "Full overview of the fusion concept"
+          },
+          "gameplay_mechanics": {
+            "type": "string",
+            "description": "Detailed gameplay mechanics breakdown"
+          },
+          "development_feasibility": {
+            "type": "object",
+            "properties": {
+              "complexity": { "type": "string" },
+              "team_size": { "type": "string" },
+              "timeline": { "type": "string" },
+              "tech_stack": { "type": "string" },
+              "key_challenges": { "type": "string" }
+            },
+            "required": ["complexity", "team_size", "timeline", "tech_stack", "key_challenges"],
+            "additionalProperties": false
+          },
+          "monetization_strategy": {
+            "type": "string",
+            "description": "Complete monetization strategy"
+          },
+          "market_comparison": {
+            "type": "string",
+            "description": "Market comparison and existing similar games"
+          },
+          "research_data": {
+            "type": "object",
+            "properties": {
+              "games_analyzed": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "game_name": { "type": "string" },
+                    "core_mechanics": { "type": "string" },
+                    "engagement_hooks": { "type": "string" },
+                    "monetization_model": { "type": "string" },
+                    "popularity_data": { "type": "string" }
+                  },
+                  "required": ["game_name", "core_mechanics", "engagement_hooks", "monetization_model", "popularity_data"],
+                  "additionalProperties": false
+                }
+              },
+              "existing_fusions": { "type": "string" },
+              "market_insights": { "type": "string" }
+            },
+            "required": ["games_analyzed", "existing_fusions", "market_insights"],
+            "additionalProperties": false
+          },
+          "target_audience_fit": {
+            "type": "string",
+            "description": "Target audience analysis"
+          },
+          "report_format": {
+            "type": "string",
+            "description": "The format this report was generated in"
+          }
+        },
+        "required": ["fusion_name", "elevator_pitch", "fusion_concept_overview", "gameplay_mechanics", "development_feasibility", "monetization_strategy", "market_comparison", "research_data", "target_audience_fit", "report_format"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

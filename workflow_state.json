@@ -1,0 +1,14 @@
+{
+  "agent_ids": {
+    "game_fusion_manager": "69a3f6363a50b2789216cb0b",
+    "game_research_agent": "69a3f61ae4cdfccfcebc4ff5",
+    "fusion_analyst_agent": "69a3f61af782618f5c9eefb6"
+  },
+  "manager_agent_id": "69a3f6363a50b2789216cb0b",
+  "sub_agent_ids": [
+    "69a3f61ae4cdfccfcebc4ff5",
+    "69a3f61af782618f5c9eefb6"
+  ],
+  "pattern": "manager-subagent",
+  "workflow_type": "game_fusion_lab"
+}
